@@ -62,8 +62,21 @@ and alternative models are efficiently implemented in 'C++'.
     gamma13 = 0,
     gamma14 = 0,
     gamma15 = 0)
-    out = Coverage(fit, truth)
-    print(out)
+    
+    ## 95% empirical coverage probabilities
+    
+    rep=1000
+    CI_RBVSS_SI = matrix(NA, nrow=rep, ncol=length(truth))
+    colnames(CI_RBVSS_SI) = names(truth)
+    for(i in 1:rep){
+     out = unlist(Coverage(fit, truth))
+     CI_RBVSS_SI[i, ] = out
+     cat("Replicate = ", i, "\n")
+    }
+    ## the (varying) intercept has not been regularized
+    cp_RBVSS_SI =  colMeans(CI_RBVSS_SI) # 95% empirical coverage probabilities
+    
+    ## Plot the intercept function and the identified varying effects with pointwise posterior credible intervals
     
     plot_Blend(fit,sparse=TRUE)
     

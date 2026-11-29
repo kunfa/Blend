@@ -1,16 +1,24 @@
 LONBVSS_SI <- function(y,X1,X2,X3,J,q,max.steps,robust,quant,sparse){
   n = nrow(X2)
   n1 =length(J)
-  J2 = c()
-  for(i in 1:n1){
-  z_i = cbind(rep(1,J[i]),c(1:J[i]))
-  c = ncol(z_i)
+  J2 = withr::with_seed(123, {
 
-  ata = stats::rnorm(c,0,1)
+    J2 = c()
 
-  J1 = kronecker(t(ata),z_i)
-  J2 = rbind(J2,J1)
-  }
+    for(i in 1:n1){
+
+      z_i = cbind(rep(1,J[i]),c(1:J[i]))
+      c = ncol(z_i)
+
+      ata = stats::rnorm(c,0,1)
+
+      J1 = kronecker(t(ata),z_i)
+      J2 = rbind(J2,J1)
+    }
+
+    J2
+  })
+
   J3 = matrix(c(1,0,0,0,0,1,0,0,0,0,0,1),nrow=4)
   C = J2%*%J3
 

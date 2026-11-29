@@ -1,5 +1,10 @@
 ## News
 
+### Blend 0.1.5 \[2026-11-29\]
+
+- Fixed minor bugs.
+- Updated documentation to improve clarity.
+
 ### Blend 0.1.4 \[2026-11-24\]
 
 - Fixed bugs and improved the calculation of credible interval coverage for both constant and varying effects.
