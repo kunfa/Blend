@@ -11,7 +11,7 @@ plot_Blend(x, sparse, prob=0.95, n.grid=200)
 
 \item{sparse}{Logical value indicating whether a sparse model is used.}
 
-\item{prob}{probability for credible interval, between 0 and 1. e.g. prob=0.95 leads to 95\% credible interval.}
+\item{prob}{Probability for credible interval, between 0 and 1. e.g. prob=0.95 leads to 95\% credible interval.}
 
 \item{n.grid}{The number of evaluation grid points. The default is 200.}
 }

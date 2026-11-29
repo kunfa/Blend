@@ -4,7 +4,7 @@
 #'
 #' @param x A fitted Blend object.
 #' @param sparse Logical value indicating whether a sparse model is used.
-#' @param prob probability for credible interval, between 0 and 1. e.g. prob=0.95 leads to 95\% credible interval.
+#' @param prob Probability for credible interval, between 0 and 1. e.g. prob=0.95 leads to 95\% credible interval.
 #' @param n.grid The number of evaluation grid points. The default is 200.
 #' @usage plot_Blend(x, sparse, prob=0.95, n.grid=200)
 #' @return Plots of the intercept function and the identified varying effects with pointwise posterior credible intervals.
