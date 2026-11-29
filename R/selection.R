@@ -40,10 +40,10 @@
 #' @export
 selection = function(obj,sparse){
   if(sparse){
-    out = Selection_Sparse(obj,burn.in=obj$burn.in)
+    out = Selection_Sparse(obj)
   }
   else{
-    out = Selection_Nonsparse(obj,burn.in=obj$burn.in)
+    out = Selection_Nonsparse(obj)
   }
   out = out
   out

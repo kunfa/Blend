@@ -174,27 +174,7 @@ Blend <- function(y, x, t, J, kn, degree,
     out = LONBVSS_SI(
       y, X1, X2, X3, J, q,
       iterations, robust,
-      quant=0.5, sparse
-    )
-
-    INT = apply(
-      out$posterior$GS.alpha[keep, , drop=FALSE],
-      2, stats::median
-    )
-
-    CC = apply(
-      out$posterior$GS.beta[keep, , drop=FALSE],
-      2, stats::median
-    )
-
-    VV = apply(
-      out$posterior$GS.eta[keep, , drop=FALSE],
-      2, stats::median
-    )
-
-    coeff = cbind(
-      INT,
-      rbind(CC, matrix(VV, nrow=q-1))
+      quant=0.5, sparse=sparse
     )
 
   }else{
@@ -219,18 +199,48 @@ Blend <- function(y, x, t, J, kn, degree,
     out = LONBVSS(
       y, X1, X2, J, m, q,
       iterations, robust,
-      quant=0.5, sparse
+      quant=0.5, sparse=sparse
     )
 
-    INT = apply(
-      out$posterior$GS.alpha[keep, , drop=FALSE],
+  }
+
+  ## Remove burn-in samples
+
+  posterior = lapply(out$posterior, function(z){
+
+    if(is.null(z)){
+      return(NULL)
+    }
+
+    z[keep, , drop=FALSE]
+
+  })
+
+  ## Posterior coefficient estimates
+
+  INT = apply(
+    posterior$GS.alpha,
+    2, stats::median
+  )
+
+  VV = apply(
+    posterior$GS.eta,
+    2, stats::median
+  )
+
+  if(structural){
+
+    CC = apply(
+      posterior$GS.beta,
       2, stats::median
     )
 
-    VV = apply(
-      out$posterior$GS.eta[keep, , drop=FALSE],
-      2, stats::median
+    coeff = cbind(
+      INT,
+      rbind(CC, matrix(VV, nrow=q-1))
     )
+
+  }else{
 
     coeff = cbind(
       INT,
@@ -238,8 +248,6 @@ Blend <- function(y, x, t, J, kn, degree,
     )
 
   }
-
-  ## Posterior coefficient estimates
 
   colnames(coeff) = c("intercept", seq_len(m))
 
@@ -259,7 +267,7 @@ Blend <- function(y, x, t, J, kn, degree,
   ## Output
 
   fit = list(
-    posterior=out$posterior,
+    posterior=posterior,
     coefficient=coeff,
     burn.in=BI,
     iterations=iterations,

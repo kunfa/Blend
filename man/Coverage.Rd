@@ -48,7 +48,7 @@ truth = list(
 )
 
 out = Coverage(fit, truth)
-print(out)
+out
 
 
 }

@@ -1,28 +1,15 @@
-Selection_Nonsparse = function(obj, burn.in=obj$burn.in, prob=0.95){
+Selection_Nonsparse = function(obj, prob=0.95){
 
   ## Model settings
-
-  BI = if(is.null(burn.in)) 0 else burn.in
 
   q = obj$basis$q
   m = obj$basis$m
   structural = obj$structural
 
-  ## Posterior samples
+  ## Posterior samples after burn-in
 
   GS.beta = obj$posterior$GS.beta
   GS.eta = obj$posterior$GS.eta
-
-  ## Remove burn-in
-
-  if(BI>0){
-
-    if(structural){
-      GS.beta = GS.beta[-seq_len(BI), , drop=FALSE]
-    }
-
-    GS.eta = GS.eta[-seq_len(BI), , drop=FALSE]
-  }
 
   ## Variable selection
 

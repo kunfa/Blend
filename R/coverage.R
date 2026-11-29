@@ -38,7 +38,7 @@
 #' )
 #'
 #' out = Coverage(fit, truth)
-#' print(out)
+#' out
 #'
 #'
 #' @export
@@ -86,19 +86,17 @@ Coverage = function(x, truth, level=0.95, n.grid=200){
 
   ## Posterior samples after burn-in
 
-  keep = seq.int(x$burn.in+1L, x$iterations)
-
-  GS.alpha = x$posterior$GS.alpha[keep, , drop=FALSE]
+  GS.alpha = x$posterior$GS.alpha
 
   if(structural){
 
-    GS.beta = x$posterior$GS.beta[keep, , drop=FALSE]
+    GS.beta = x$posterior$GS.beta
 
   }
 
   if(needs.grid){
 
-    GS.eta = x$posterior$GS.eta[keep, , drop=FALSE]
+    GS.eta = x$posterior$GS.eta
 
   }
 

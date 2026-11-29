@@ -1,27 +1,14 @@
-Selection_Sparse = function(obj, burn.in=obj$burn.in){
+Selection_Sparse = function(obj){
 
   ## Model settings
-
-  BI = if(is.null(burn.in)) 0 else burn.in
 
   structural = obj$structural
   m = obj$basis$m
 
-  ## Posterior samples
+  ## Posterior samples after burn-in
 
   GS.beta = obj$posterior$GS.beta
   GS.phi = obj$posterior$GS.phi
-
-  ## Remove burn-in
-
-  if(BI>0){
-
-    if(structural){
-      GS.beta = GS.beta[-seq_len(BI), , drop=FALSE]
-    }
-
-    GS.phi = GS.phi[-seq_len(BI), , drop=FALSE]
-  }
 
   ## Posterior inclusion probabilities
 
