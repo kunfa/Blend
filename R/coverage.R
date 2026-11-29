@@ -7,7 +7,9 @@
 #' @param level The credible interval level. The default is 0.95.
 #' @param n.grid The number of equally spaced grid points used to evaluate coefficient function coverage. The default is 200.
 #'
-#' @return A named list of binary coverage indicators, with one element for each coefficient, including the intercept.
+#' @return A list of binary coverage indicators for the intercept
+#' and covariate effects, where 1 indicates coverage and 0
+#' indicates non-coverage.
 #'
 #' @seealso \code{\link{Blend}}
 #'

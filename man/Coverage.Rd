@@ -16,7 +16,9 @@ Coverage(x, truth, level = 0.95, n.grid = 200)
 \item{n.grid}{The number of equally spaced grid points used to evaluate coefficient function coverage. The default is 200.}
 }
 \value{
-A named list of binary coverage indicators, with one element for each coefficient, including the intercept.
+A list of binary coverage indicators for the intercept
+and covariate effects, where 1 indicates coverage and 0
+indicates non-coverage.
 }
 \description{
 Calculate coverage indicators for varying and constant effects based on posterior credible intervals.
