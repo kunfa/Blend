@@ -13,7 +13,7 @@ downloads](https://cranlogs.r-pkg.org/badges/last-month/Blend)](https://www.r-pk
 <!-- badges: end -->
 
 Our recently developed fully robust Bayesian semiparametric mixed-effect model for high-dimensional longitudinal studies with heterogeneous observations 
-can be implemented through this package. This model can distinguish between time-varying interactions and constant-effect-only 
+can be implemented through this package ([Fan et al. (2026)](https://doi.org/10.1002/sim.70830)). This model can distinguish between time-varying interactions and constant-effect-only 
 cases to avoid model misspecifications. Facilitated by spike-and-slab priors, this model leads to superior performance in estimation,
 identification and statistical inference. In particular, robust Bayesian inferences in terms of valid Bayesian credible intervals on 
 both parametric and nonparametric effects can be validated on finite samples. The Markov chain Monte Carlo algorithms of the proposed 
