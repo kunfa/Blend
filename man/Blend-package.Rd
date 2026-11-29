@@ -10,7 +10,7 @@ In addition to the default method, users can also choose different selection str
 \details{
 The user friendly, integrated interface \strong{Blend()} allows users to flexibly choose the fitting methods by specifying the following parameter:
 \tabular{rl}{
-robust: \tab whether to use robust methods for modelling.\cr\cr
+robust: \tab whether to use robust methods for modeling.\cr\cr
 structural: \tab whether to incorporate structural identification(separation of constant and varying effects) .\cr\cr
 sparse: \tab whether to use the spike-and-slab priors to impose sparsity.
 }
