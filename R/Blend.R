@@ -14,7 +14,7 @@
 #' @param structural logical flag. If TRUE, the coefficient functions with varying effects and constant effects will be penalized separately.
 #' @return an object of class `Blend' is returned, which is a list with component:
 #' \item{posterior}{the posteriors of coefficients.}
-#' \item{coefficient}{the posterior estimates of the model coefficients.}
+#' \item{coefficient}{the posterior estimates of coefficients.}
 #' \item{burn.in}{the total number of burn-ins.}
 #' \item{iterations}{the total number of iterations.}
 #' \item{structural}{a logical value indicating whether the structural model is used.}

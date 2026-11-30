@@ -43,9 +43,6 @@ and alternative models are efficiently implemented in 'C++'.
     library(Blend)
     data(dat)
     
-    fit = Blend(y,x,t,J,kn,degree) 
-    
-    u = as.numeric(fit$basis$u)
     truth = list(gamma0 = function(u) 2+2*sin(2*pi*u),
     gamma1 = function(u) 2.5*exp(2.5*u-1),
     gamma2 = function(u) 3*u^2-2*u+2,
@@ -63,8 +60,15 @@ and alternative models are efficiently implemented in 'C++'.
     gamma14 = 0,
     gamma15 = 0)
     
+    fit = Blend(y,x,t,J,kn,degree)
+    
+    ## the posterior estimates of coefficients
+    
+    fit$coefficient
+    
     ## 95% empirical coverage probabilities
     
+    u = as.numeric(fit$basis$u)
     rep=1000
     CI_RBVSS_SI = matrix(NA, nrow=rep, ncol=length(truth))
     colnames(CI_RBVSS_SI) = names(truth)
@@ -76,7 +80,7 @@ and alternative models are efficiently implemented in 'C++'.
     ## the (varying) intercept has not been regularized
     cp_RBVSS_SI =  colMeans(CI_RBVSS_SI) # 95% empirical coverage probabilities
     
-    ## Plot the intercept function and the identified varying effects with pointwise posterior credible intervals
+    ## Plot the intercept function and the identified varying effects
     
     plot_Blend(fit,sparse=TRUE)
     

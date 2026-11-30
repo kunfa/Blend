@@ -16,10 +16,10 @@ plot_Blend(x, sparse, prob=0.95, n.grid=200)
 \item{n.grid}{The number of evaluation grid points. The default is 200.}
 }
 \value{
-Plots of the intercept function and the identified varying effects with pointwise posterior credible intervals.
+Plots of the intercept function and the identified varying effects.
 }
 \description{
-Plot the intercept function and the identified varying effects with pointwise posterior credible intervals.
+Plot the intercept function and the identified varying effects.
 }
 \examples{
 data(dat)
