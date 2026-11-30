@@ -1,8 +1,8 @@
 ## News
 
-### Blend 0.1.5 \[2026-11-29\]
+### Blend 0.1.5 \[2026-11-30\]
 
-- Fixed minor bugs.
+- Fixed bugs.
 - Updated documentation to improve clarity.
 
 ### Blend 0.1.4 \[2026-11-24\]
